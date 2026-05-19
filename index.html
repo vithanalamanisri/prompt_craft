@@ -1,0 +1,1107 @@
+Here is the complete HTML document with the expanded TOOLS array integrated into the full PromptCraft application.
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PromptCraft — AI Visual Prompt Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#080808;--bg2:#101010;--bg3:#161616;--card:#111111;
+  --border:rgba(201,169,110,.15);--gold:#c9a96e;--gold2:#e8c98a;
+  --cream:#e8e2d5;--muted:#6b6660;--text:#d4cec6;--accent:#4a7fa5;
+  --red:#c0392b;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.4;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 4rem;background:rgba(8,8,8,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--gold);letter-spacing:.05em;cursor:pointer;border:none;background:none;}
+.logo span{color:var(--cream);font-weight:300;font-style:italic;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;transition:color .3s;cursor:pointer;}
+.nav-links a:hover{color:var(--gold);}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.nav-cta{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:.55rem 1.4rem;font-family:'DM Sans',sans-serif;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.nav-cta:hover{background:var(--gold);color:var(--bg);}
+.nav-admin-btn{display:flex;align-items:center;gap:.45rem;background:transparent;border:1px solid rgba(201,169,110,.25);color:var(--muted);padding:.5rem 1.1rem;font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.nav-admin-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,169,110,.06);}
+.nav-admin-btn.logged-in{border-color:var(--gold);color:var(--gold);background:rgba(201,169,110,.08);}
+.admin-badge{background:rgba(201,169,110,.12);border:1px solid var(--gold);color:var(--gold);padding:.3rem .8rem;font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+
+/* ══════════════════════════════════════════
+   FULL-SCREEN ADMIN LOGIN PAGE
+══════════════════════════════════════════ */
+#admin-login-page{
+  position:fixed;inset:0;z-index:1200;
+  background:var(--bg);
+  display:none;
+  align-items:stretch;
+  overflow:hidden;
+}
+#admin-login-page.show{ display:flex; }
+
+.alp-left{
+  flex:1;
+  background:var(--bg2);
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:3.5rem;
+  position:relative;
+  overflow:hidden;
+}
+.alp-left::before{
+  content:'';
+  position:absolute;
+  bottom:-120px;left:-120px;
+  width:500px;height:500px;
+  background:radial-gradient(ellipse,rgba(201,169,110,.06) 0%,transparent 65%);
+  pointer-events:none;
+}
+.alp-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;font-weight:600;
+  color:var(--gold);letter-spacing:.05em;
+}
+.alp-brand span{color:var(--cream);font-weight:300;font-style:italic;}
+.alp-tagline{
+  font-family:'Space Mono',monospace;
+  font-size:.6rem;letter-spacing:.25em;
+  text-transform:uppercase;
+  color:var(--muted);margin-top:.5rem;
+}
+.alp-illustration{
+  text-align:center;
+  padding:2rem 0;
+}
+.alp-big-icon{
+  font-size:5rem;
+  opacity:.15;
+  line-height:1;
+  margin-bottom:1.5rem;
+  display:block;
+}
+.alp-left-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.8rem;font-weight:300;
+  color:var(--cream);line-height:1.15;
+  margin-bottom:1rem;
+}
+.alp-left-title em{font-style:italic;color:var(--gold);}
+.alp-left-desc{
+  font-size:.85rem;color:var(--muted);
+  line-height:1.8;max-width:340px;
+}
+.alp-features{
+  display:flex;flex-direction:column;gap:.8rem;
+}
+.alp-feature{
+  display:flex;align-items:center;gap:.9rem;
+  font-size:.8rem;color:var(--muted);
+}
+.alp-feat-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--gold);flex-shrink:0;
+}
+.alp-footer-note{
+  font-family:'Space Mono',monospace;
+  font-size:.58rem;letter-spacing:.12em;
+  text-transform:uppercase;color:rgba(201,169,110,.25);
+}
+
+.alp-right{
+  width:480px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:4rem 3.5rem;
+  background:var(--bg);
+  position:relative;
+}
+.alp-back-btn{
+  position:absolute;top:2rem;right:2rem;
+  background:transparent;border:1px solid var(--border);
+  color:var(--muted);padding:.4rem 1rem;
+  font-family:'Space Mono',monospace;font-size:.58rem;
+  letter-spacing:.12em;text-transform:uppercase;
+  cursor:pointer;transition:all .3s;
+}
+.alp-back-btn:hover{border-color:var(--gold);color:var(--gold);}
+
+.alp-form-header{margin-bottom:2.5rem;}
+.alp-form-eyebrow{
+  font-family:'Space Mono',monospace;font-size:.6rem;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.8rem;
+  display:flex;align-items:center;gap:.7rem;
+}
+.alp-form-eyebrow::before{content:'';display:inline-block;width:28px;height:1px;background:var(--gold);}
+.alp-form-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.4rem;font-weight:300;
+  color:var(--cream);line-height:1.1;
+  margin-bottom:.5rem;
+}
+.alp-form-sub{font-size:.82rem;color:var(--muted);line-height:1.7;}
+
+.alp-field{display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.3rem;}
+.alp-field-label{
+  font-family:'Space Mono',monospace;font-size:.6rem;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
+}
+.alp-field-input{
+  background:var(--bg3);border:1px solid var(--border);
+  color:var(--text);padding:.88rem 1.1rem;
+  font-family:'DM Sans',sans-serif;font-size:.9rem;
+  outline:none;transition:border-color .3s,background .3s;
+  width:100%;
+}
+.alp-field-input:focus{border-color:var(--gold);background:rgba(201,169,110,.03);}
+.alp-field-input::placeholder{color:var(--muted);opacity:.6;}
+
+.alp-error{
+  display:none;
+  background:rgba(192,57,43,.1);
+  border:1px solid rgba(192,57,43,.25);
+  color:#e07060;
+  padding:.7rem 1rem;
+  font-family:'Space Mono',monospace;
+  font-size:.63rem;letter-spacing:.05em;
+  margin-bottom:1rem;
+}
+.alp-error.show{display:flex;align-items:center;gap:.5rem;}
+
+.alp-submit-btn{
+  width:100%;background:var(--gold);color:var(--bg);
+  border:none;padding:1rem;
+  font-family:'DM Sans',sans-serif;font-size:.88rem;
+  letter-spacing:.12em;text-transform:uppercase;
+  cursor:pointer;transition:all .3s;
+  margin-top:.3rem;
+  position:relative;overflow:hidden;
+}
+.alp-submit-btn::after{
+  content:'→';
+  position:absolute;right:1.4rem;top:50%;
+  transform:translateY(-50%);
+  transition:right .3s;
+}
+.alp-submit-btn:hover{background:var(--gold2);}
+.alp-submit-btn:hover::after{right:1rem;}
+
+.alp-hint{
+  margin-top:1.5rem;
+  padding:1rem;
+  border:1px solid var(--border);
+  background:var(--bg3);
+}
+.alp-hint-label{
+  font-family:'Space Mono',monospace;font-size:.55rem;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:.4rem;
+}
+.alp-hint-text{font-size:.75rem;color:rgba(201,169,110,.4);font-family:'Space Mono',monospace;line-height:1.7;}
+
+/* loading state on submit */
+.alp-submit-btn.loading{pointer-events:none;opacity:.7;}
+.alp-submit-btn.loading::after{content:'…';}
+
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-10px)}
+  40%{transform:translateX(10px)}
+  60%{transform:translateX(-8px)}
+  80%{transform:translateX(8px)}
+}
+
+/* ══════════════════════════════════════════
+   ENHANCED ADMIN PANEL
+══════════════════════════════════════════ */
+#admin-panel{position:fixed;inset:0;background:var(--bg);z-index:800;overflow-y:auto;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);}
+#admin-panel.open{transform:translateX(0);}
+.ap-inner{max-width:1180px;margin:0 auto;padding:5rem 4rem 4rem;}
+.ap-topbar{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 4rem;background:rgba(8,8,8,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);position:fixed;top:0;left:0;right:0;z-index:801;}
+.ap-brand{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--gold);}
+.ap-brand span{color:var(--cream);font-weight:300;font-style:italic;}
+.ap-admin-label{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;background:rgba(201,169,110,.1);border:1px solid rgba(201,169,110,.25);color:var(--gold);padding:.25rem .7rem;margin-left:.8rem;}
+.ap-topbar-right{display:flex;align-items:center;gap:.7rem;}
+.ap-panel-btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:.45rem 1.1rem;font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.ap-panel-btn:hover{border-color:var(--gold);color:var(--gold);}
+.ap-panel-btn.danger:hover{border-color:#e07060;color:#e07060;}
+.ap-heading-area{margin-bottom:2.5rem;}
+.ap-heading-tag{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;}
+.ap-heading{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:300;color:var(--cream);line-height:1.1;}
+.ap-heading em{font-style:italic;color:var(--gold);}
+.ap-stats-bar{display:flex;gap:2rem;margin-bottom:2.5rem;padding:1.2rem 1.5rem;background:var(--bg2);border:1px solid var(--border);}
+.ap-stat{text-align:center;}
+.ap-stat-num{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;color:var(--gold);line-height:1;}
+.ap-stat-lbl{font-family:'Space Mono',monospace;font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:.2rem;}
+.ap-divider{height:1px;background:var(--border);margin:2rem 0;}
+.ap-tabs-row{display:flex;gap:0;border:1px solid var(--border);margin-bottom:2rem;width:fit-content;}
+.ap-tab-btn{padding:.65rem 1.8rem;font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;background:transparent;border:none;color:var(--muted);transition:all .3s;border-right:1px solid var(--border);}
+.ap-tab-btn:last-child{border-right:none;}
+.ap-tab-btn.active{background:rgba(201,169,110,.1);color:var(--gold);}
+.ap-tab-btn:hover:not(.active){color:var(--cream);}
+.ap-tab-content{display:none;}
+.ap-tab-content.active{display:block;}
+
+/* manage table */
+.manage-table-wrap{overflow-x:auto;}
+.manage-table{width:100%;border-collapse:collapse;min-width:800px;}
+.manage-table th{text-align:left;font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding:.75rem .9rem;border-bottom:1px solid var(--gold);}
+.manage-table td{font-size:.8rem;color:var(--muted);padding:.85rem .9rem;border-bottom:1px solid var(--border);vertical-align:middle;}
+.manage-table tbody tr:hover td{background:rgba(201,169,110,.025);}
+.tbl-ref-img{width:54px;height:42px;object-fit:cover;border:1px solid var(--border);display:block;}
+.tbl-ref-placeholder{width:54px;height:42px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.td-prompt-cell{max-width:380px;}
+.td-prompt-preview{font-family:'Cormorant Garamond',serif;font-size:.95rem;color:var(--cream);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:360px;margin-bottom:.25rem;}
+.td-cat-badge{display:inline-block;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;padding:.12rem .45rem;border:1px solid var(--border);color:var(--muted);}
+.tbl-actions{display:flex;gap:.45rem;}
+.tbl-edit-btn,.tbl-delete-btn{font-family:'Space Mono',monospace;font-size:.55rem;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .7rem;cursor:pointer;border:none;transition:all .3s;white-space:nowrap;}
+.tbl-edit-btn{background:rgba(201,169,110,.09);color:var(--gold);border:1px solid rgba(201,169,110,.2);}
+.tbl-edit-btn:hover{background:var(--gold);color:var(--bg);}
+.tbl-delete-btn{background:rgba(192,57,43,.08);color:#e07060;border:1px solid rgba(192,57,43,.2);}
+.tbl-delete-btn:hover{background:var(--red);color:#fff;}
+.empty-state{text-align:center;padding:4rem;font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--muted);}
+
+/* admin add form */
+.ap-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;max-width:820px;}
+.ap-fg{display:flex;flex-direction:column;gap:.4rem;}
+.ap-fg.full{grid-column:1/-1;}
+.ap-lbl{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);}
+.ap-inp,.ap-ta,.ap-sel{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:.78rem 1rem;font-family:'DM Sans',sans-serif;font-size:.88rem;outline:none;transition:border-color .3s;width:100%;}
+.ap-inp:focus,.ap-ta:focus,.ap-sel:focus{border-color:var(--gold);}
+.ap-ta{resize:vertical;min-height:100px;}
+.ap-sel option{background:var(--bg3);}
+.ap-upload{border:1px dashed rgba(201,169,110,.28);padding:1.5rem;text-align:center;cursor:pointer;transition:all .3s;background:var(--bg3);position:relative;overflow:hidden;}
+.ap-upload:hover{border-color:var(--gold);}
+.ap-upload input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.ap-preview{max-width:100%;max-height:110px;margin-top:.5rem;display:none;border:1px solid var(--border);}
+.ap-success{display:none;color:var(--gold);font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.05em;margin-top:.7rem;padding:.7rem 1rem;background:rgba(201,169,110,.08);border:1px solid rgba(201,169,110,.2);}
+
+/* edit modal enhanced */
+.edit-modal-box{max-width:640px;}
+/* tools admin table */
+.tools-admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-top:.5rem;}
+.tool-admin-card{background:var(--bg3);padding:1.4rem;position:relative;transition:background .3s;}
+.tool-admin-card:hover{background:#1a1a1a;}
+.tac-top{display:flex;align-items:center;gap:.9rem;margin-bottom:.8rem;}
+.tac-img{width:42px;height:42px;border:1px solid var(--border);object-fit:cover;flex-shrink:0;}
+.tac-icon{width:42px;height:42px;border:1px solid var(--border);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.tac-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--cream);margin-bottom:.15rem;}
+.tac-type{font-family:'Space Mono',monospace;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);}
+.tac-desc{font-size:.78rem;color:var(--muted);line-height:1.6;margin-bottom:.8rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.tac-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.9rem;}
+.tac-tag{font-size:.58rem;letter-spacing:.08em;padding:.15rem .45rem;border:1px solid var(--border);color:var(--muted);text-transform:uppercase;}
+.tac-actions{display:flex;gap:.4rem;}
+.tac-edit-btn,.tac-del-btn{font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.08em;text-transform:uppercase;padding:.28rem .65rem;cursor:pointer;border:none;transition:all .3s;flex:1;text-align:center;}
+.tac-edit-btn{background:rgba(201,169,110,.09);color:var(--gold);border:1px solid rgba(201,169,110,.2);}
+.tac-edit-btn:hover{background:var(--gold);color:var(--bg);}
+.tac-del-btn{background:rgba(192,57,43,.08);color:#e07060;border:1px solid rgba(192,57,43,.2);}
+.tac-del-btn:hover{background:var(--red);color:#fff;}
+.edit-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+.edit-fg{display:flex;flex-direction:column;gap:.4rem;}
+.edit-fg.full{grid-column:1/-1;}
+.edit-lbl{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);}
+.edit-inp,.edit-ta,.edit-sel{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:.78rem 1rem;font-family:'DM Sans',sans-serif;font-size:.88rem;outline:none;transition:border-color .3s;width:100%;}
+.edit-inp:focus,.edit-ta:focus,.edit-sel:focus{border-color:var(--gold);}
+.edit-ta{resize:vertical;min-height:100px;}
+.edit-sel option{background:var(--bg3);}
+.edit-upload{border:1px dashed rgba(201,169,110,.28);padding:1.2rem;text-align:center;cursor:pointer;transition:all .3s;background:var(--bg3);position:relative;overflow:hidden;}
+.edit-upload:hover{border-color:var(--gold);}
+.edit-upload input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.edit-preview{max-width:100%;max-height:100px;margin-top:.5rem;display:none;border:1px solid var(--border);}
+.edit-actions{display:flex;gap:.8rem;margin-top:1.3rem;}
+.edit-save-btn{background:var(--gold);color:var(--bg);border:none;padding:.8rem 2rem;font-family:'DM Sans',sans-serif;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .3s;}
+.edit-save-btn:hover{background:var(--gold2);}
+.edit-cancel-btn{background:transparent;color:var(--muted);border:1px solid var(--border);padding:.8rem 1.5rem;font-family:'DM Sans',sans-serif;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.edit-cancel-btn:hover{color:var(--cream);border-color:var(--cream);}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:10rem 4rem 6rem;position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;right:-200px;top:50%;transform:translateY(-50%);width:700px;height:700px;background:radial-gradient(ellipse,rgba(74,127,165,.08) 0%,transparent 65%);pointer-events:none;}
+.hero-eyebrow{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;}
+.hero-eyebrow::before{content:'';display:inline-block;width:40px;height:1px;background:var(--gold);}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,7vw,7rem);font-weight:300;line-height:1.05;color:var(--cream);max-width:800px;margin-bottom:2rem;}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero-desc{max-width:480px;font-size:1rem;color:var(--muted);margin-bottom:3rem;line-height:1.8;}
+.hero-actions{display:flex;gap:1.2rem;align-items:center;}
+.btn-primary{background:var(--gold);color:var(--bg);border:none;padding:.9rem 2.2rem;font-family:'DM Sans',sans-serif;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .3s;display:inline-block;}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-1px);}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid rgba(212,206,198,.2);padding:.9rem 2.2rem;font-family:'DM Sans',sans-serif;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+.hero-stats{position:absolute;bottom:4rem;right:4rem;display:flex;gap:3rem;}
+.stat{text-align:right;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--gold);line-height:1;}
+.stat-label{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:.3rem;}
+
+/* ── SECTIONS ── */
+section{padding:7rem 4rem;}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:4rem;padding-bottom:2rem;border-bottom:1px solid var(--border);}
+.section-tag{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:300;color:var(--cream);line-height:1.15;}
+.section-title em{font-style:italic;color:var(--gold);}
+.section-count{font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:300;color:rgba(201,169,110,.1);line-height:1;}
+
+/* ── FILTER ── */
+.filter-bar{display:flex;gap:.6rem;margin-bottom:3rem;flex-wrap:wrap;}
+.filter-btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:.4rem 1.1rem;font-family:'DM Sans',sans-serif;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.filter-btn.active,.filter-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,169,110,.06);}
+
+/* ── PROMPT GRID ── */
+.prompt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.5px;}
+.prompt-card{background:var(--card);border:1px solid var(--border);overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s;cursor:pointer;position:relative;animation:fadeUp .6s ease both;}
+.prompt-card:hover{transform:translateY(-4px);border-color:rgba(201,169,110,.4);}
+.card-img-placeholder{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative;overflow:hidden;}
+.card-img-placeholder img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.8) saturate(.7);}
+.card-body{padding:1.5rem;}
+.card-category{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;}
+.card-prompt-text{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--cream);line-height:1.5;margin-bottom:1rem;font-style:italic;}
+.card-meta{display:flex;justify-content:space-between;align-items:center;}
+.card-tool-tag{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;background:rgba(74,127,165,.12);color:var(--accent);padding:.25rem .7rem;border:1px solid rgba(74,127,165,.2);}
+.copy-btn{background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:.75rem;letter-spacing:.08em;display:flex;align-items:center;gap:.4rem;transition:color .3s;font-family:'DM Sans',sans-serif;}
+.copy-btn:hover{color:var(--gold);}
+.copy-btn svg{width:14px;height:14px;}
+
+/* admin action bar on cards */
+.admin-card-bar{display:none;padding:.7rem 1.5rem;border-top:1px solid var(--border);background:rgba(201,169,110,.04);gap:.6rem;flex-wrap:wrap;}
+.admin-card-bar.visible{display:flex;}
+.admin-edit-btn,.admin-delete-btn{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;padding:.32rem .8rem;cursor:pointer;border:none;transition:all .3s;}
+.admin-edit-btn{background:rgba(201,169,110,.1);color:var(--gold);border:1px solid rgba(201,169,110,.25);}
+.admin-edit-btn:hover{background:var(--gold);color:var(--bg);}
+.admin-delete-btn{background:rgba(192,57,43,.1);color:#e07060;border:1px solid rgba(192,57,43,.25);}
+.admin-delete-btn:hover{background:var(--red);color:#fff;}
+
+/* ── CONTRIBUTE FORM ── */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:900px;}
+.form-group{display:flex;flex-direction:column;gap:.5rem;}
+.form-group.full{grid-column:1/-1;}
+.form-label{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);}
+.form-input,.form-textarea,.form-select{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:.85rem 1.1rem;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .3s;width:100%;}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--gold);}
+.form-textarea{resize:vertical;min-height:110px;}
+.form-select option{background:var(--bg3);}
+.upload-area{border:1px dashed rgba(201,169,110,.3);padding:2rem;text-align:center;cursor:pointer;transition:all .3s;background:var(--bg3);position:relative;}
+.upload-area:hover{border-color:var(--gold);background:rgba(201,169,110,.04);}
+.upload-area input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.upload-icon{font-size:1.5rem;margin-bottom:.5rem;}
+.upload-text{font-size:.82rem;color:var(--muted);}
+.upload-text strong{color:var(--gold);}
+#preview-img{max-width:100%;max-height:150px;margin-top:.8rem;display:none;border:1px solid var(--border);}
+.form-submit{margin-top:1.5rem;display:flex;align-items:center;gap:1rem;}
+.success-msg{display:none;color:var(--gold);font-size:.82rem;font-family:'Space Mono',monospace;letter-spacing:.05em;}
+
+/* ── HOW-TO ── */
+.steps-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.steps-list{display:flex;flex-direction:column;}
+.step-item{display:flex;gap:1.5rem;padding:2rem 0;border-bottom:1px solid var(--border);cursor:pointer;}
+.step-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:rgba(201,169,110,.25);line-height:1;min-width:2.5rem;transition:color .3s;}
+.step-item:hover .step-num,.step-item.active .step-num{color:var(--gold);}
+.step-content-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--cream);margin-bottom:.5rem;transition:color .3s;}
+.step-item:hover .step-content-title{color:var(--gold);}
+.step-content-desc{font-size:.85rem;color:var(--muted);line-height:1.7;}
+.step-detail-panel{position:sticky;top:7rem;background:var(--bg3);border:1px solid var(--border);padding:2.5rem;}
+.panel-tag{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.panel-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--cream);margin-bottom:1rem;line-height:1.2;}
+.panel-body{font-size:.88rem;color:var(--muted);line-height:1.8;}
+.code-block{background:var(--bg);border:1px solid var(--border);border-left:3px solid var(--gold);padding:1rem 1.2rem;margin-top:1.2rem;font-family:'Space Mono',monospace;font-size:.74rem;color:var(--cream);line-height:1.7;white-space:pre-wrap;}
+
+/* ── VIDEO ── */
+#video-prompts{background:var(--bg2);border-top:1px solid var(--border);}
+.video-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start;}
+.video-intro p{font-size:.92rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem;}
+.video-steps{display:flex;flex-direction:column;gap:1rem;margin-top:2rem;}
+.video-step{display:flex;gap:1rem;align-items:flex-start;padding:1.2rem;background:var(--bg3);border:1px solid var(--border);transition:border-color .3s;}
+.video-step:hover{border-color:rgba(201,169,110,.3);}
+.vs-icon{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.vs-text-title{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--cream);margin-bottom:.2rem;}
+.vs-text-desc{font-size:.8rem;color:var(--muted);line-height:1.6;}
+.comparison-table{width:100%;border-collapse:collapse;margin-bottom:2rem;}
+.comparison-table th{text-align:left;font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);padding:.7rem .8rem;border-bottom:1px solid var(--gold);}
+.comparison-table td{font-size:.82rem;color:var(--muted);padding:.8rem;border-bottom:1px solid var(--border);vertical-align:top;}
+.comparison-table tr:hover td{background:rgba(201,169,110,.03);}
+.td-label{font-family:'Cormorant Garamond',serif;font-size:.95rem;color:var(--cream);margin-bottom:.15rem;}
+.anatomy-list{margin-top:1.2rem;display:flex;flex-direction:column;gap:.6rem;}
+.anatomy-item{display:flex;gap:.8rem;align-items:flex-start;font-size:.82rem;}
+.anatomy-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;}
+
+/* ── TOOLS ── */
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
+.tool-card{background:var(--bg2);padding:2.2rem;transition:background .3s;position:relative;overflow:hidden;}
+.tool-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.tool-card:hover{background:var(--bg3);}
+.tool-card:hover::before{transform:scaleX(1);}
+.tool-icon{width:48px;height:48px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.2rem;background:var(--bg);}
+.tool-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--cream);margin-bottom:.3rem;}
+.tool-type{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;}
+.tool-desc{font-size:.82rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem;}
+.tool-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.tool-tag{font-size:.65rem;letter-spacing:.08em;padding:.2rem .6rem;border:1px solid var(--border);color:var(--muted);text-transform:uppercase;}
+.tool-link{display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;color:var(--gold);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:gap .3s;}
+.tool-link:hover{gap:.8rem;}
+
+/* ── FOOTER ── */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:3rem 4rem;display:flex;justify-content:space-between;align-items:center;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--gold);}
+.footer-logo span{color:var(--muted);font-weight:300;font-style:italic;}
+.footer-note{font-size:.75rem;color:var(--muted);}
+/* footer admin link removed — admin access moved to nav */
+
+/* ══════════════════════════════
+   MODAL SYSTEM
+══════════════════════════════ */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:1100;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(8px);}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal-box{background:var(--bg2);border:1px solid var(--border);max-width:560px;width:92%;padding:2.5rem;transform:translateY(20px);transition:transform .3s;max-height:90vh;overflow-y:auto;position:relative;}
+.modal-overlay.open .modal-box{transform:translateY(0);}
+.modal-close{position:absolute;top:1rem;right:1.2rem;background:none;border:none;color:var(--muted);font-size:1.1rem;cursor:pointer;transition:color .3s;z-index:2;}
+.modal-close:hover{color:var(--gold);}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--cream);margin-bottom:.5rem;}
+.modal-prompt-quote{font-style:italic;color:var(--muted);font-size:.88rem;line-height:1.7;margin-bottom:1.5rem;padding:1rem;background:var(--bg3);border-left:2px solid var(--gold);}
+
+/* Admin Login */
+.admin-modal-box{max-width:420px;}
+.admin-login-header{text-align:center;margin-bottom:2rem;}
+.admin-lock-icon{font-size:2.5rem;margin-bottom:.8rem;}
+.admin-login-title{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--cream);margin-bottom:.3rem;}
+.admin-login-sub{font-size:.8rem;color:var(--muted);}
+.login-field{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.1rem;}
+.login-label{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);}
+.login-input{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:.8rem 1rem;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .3s;width:100%;}
+.login-input:focus{border-color:var(--gold);}
+.login-error{color:#e07060;font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.05em;display:none;margin-top:.5rem;}
+.login-error.show{display:block;}
+.login-btn{width:100%;background:var(--gold);color:var(--bg);border:none;padding:.9rem;font-family:'DM Sans',sans-serif;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .3s;margin-top:.5rem;}
+.login-btn:hover{background:var(--gold2);}
+
+
+/* ══════════════════════════════
+   (admin panel CSS is in the enhanced block above)
+══════════════════════════════ */
+
+/* Confirm delete */
+.confirm-box{max-width:380px;text-align:center;}
+.confirm-icon{font-size:2.2rem;margin-bottom:.8rem;}
+.confirm-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--cream);margin-bottom:.5rem;}
+.confirm-desc{font-size:.82rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.7;}
+.confirm-actions{display:flex;gap:.8rem;justify-content:center;}
+.confirm-yes{background:var(--red);color:#fff;border:none;padding:.65rem 1.6rem;font-family:'DM Sans',sans-serif;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;}
+.confirm-no{background:transparent;color:var(--muted);border:1px solid var(--border);padding:.65rem 1.6rem;font-family:'DM Sans',sans-serif;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:color .3s;}
+.confirm-no:hover{color:var(--cream);}
+
+/* Toast */
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--bg3);border:1px solid var(--gold);color:var(--gold);padding:.8rem 1.5rem;font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.08em;z-index:9998;opacity:0;transform:translateY(10px);transition:all .3s;pointer-events:none;}
+.toast.show{opacity:1;transform:translateY(0);}
+.divider{width:100%;height:1px;background:var(--border);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:rgba(201,169,110,.3)}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <button class="logo" onclick="goTo('hero')">Prompt<span>Craft</span></button>
+  <ul class="nav-links">
+    <li><a onclick="goTo('gallery')">Gallery</a></li>
+    <li><a onclick="goTo('contribute')">Contribute</a></li>
+    <li><a onclick="goTo('how-to')">How-To</a></li>
+    <li><a onclick="goTo('video-prompts')">Video AI</a></li>
+    <li><a onclick="goTo('tools')">Tools</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="admin-badge" id="admin-badge" style="display:none;">⬡ Admin Mode</span>
+    <button class="nav-admin-btn" id="nav-admin-btn" onclick="showAdminLoginPage()" title="Admin Login">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Admin
+    </button>
+    <button class="nav-cta" onclick="goTo('contribute')">Add Prompt</button>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="hero">
+  <p class="hero-eyebrow">Curated AI Visual Prompts</p>
+  <h1>Master the Art of<br><em>Prompting</em> AI Images</h1>
+  <p class="hero-desc">A curated library of high-quality prompts for generating stunning AI visuals — with examples, techniques, and everything you need to create extraordinary images and videos.</p>
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="goTo('gallery')">Explore Gallery</button>
+    <button class="btn-ghost" onclick="goTo('how-to')">Learn Prompting</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num" id="stat-count">9</div><div class="stat-label">Curated Prompts</div></div>
+    <div class="stat"><div class="stat-num" id="toolsCountStat">56</div><div class="stat-label">AI Tools Listed</div></div>
+    <div class="stat"><div class="stat-num">6</div><div class="stat-label">Style Categories</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ GALLERY ══ -->
+<section id="gallery">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">— Prompt Library</div>
+      <h2 class="section-title">Curated <em>Prompts</em><br>&amp; Visual Results</h2>
+    </div>
+    <div class="section-count">01</div>
+  </div>
+  <div class="filter-bar" id="filter-bar">
+    <button class="filter-btn active" data-cat="all">All</button>
+    <button class="filter-btn" data-cat="cinematic">Cinematic</button>
+    <button class="filter-btn" data-cat="portrait">Portrait</button>
+    <button class="filter-btn" data-cat="landscape">Landscape</button>
+    <button class="filter-btn" data-cat="abstract">Abstract</button>
+    <button class="filter-btn" data-cat="architecture">Architecture</button>
+    <button class="filter-btn" data-cat="fantasy">Fantasy</button>
+  </div>
+  <div class="prompt-grid" id="prompt-grid"></div>
+</section>
+
+<!-- ══ CONTRIBUTE ══ -->
+<!-- ══ CONTRIBUTE ══ -->
+<section id="contribute" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">— Community</div>
+      <h2 class="section-title">Share Your <em>Prompt</em></h2>
+    </div>
+    <div class="section-count">02</div>
+  </div>
+  <div class="form-grid">
+    <div class="form-group"><label class="form-label">Your Name</label><input class="form-input" id="inp-name" type="text" placeholder="Anonymous"/></div>
+    <div class="form-group"><label class="form-label">Category</label>
+      <select class="form-select" id="inp-cat">
+        <option value="cinematic">Cinematic</option><option value="portrait">Portrait</option>
+        <option value="landscape">Landscape</option><option value="abstract">Abstract</option>
+        <option value="architecture">Architecture</option><option value="fantasy">Fantasy</option>
+      </select>
+    </div>
+    <div class="form-group full"><label class="form-label">Your Prompt</label><textarea class="form-textarea" id="inp-prompt" placeholder="A cinematic shot of a lone lighthouse on a rocky coast, golden hour lighting, volumetric fog, 8K…"></textarea></div>
+    
+    <!-- EXPANDED AI TOOLS DROPDOWN FOR SHARING PROMPTS -->
+    <div class="form-group"><label class="form-label">AI Tool Used</label>
+      <select class="form-select" id="inp-tool">
+        <optgroup label="━━━ Image Generation Tools ━━━">
+          <option>Midjourney</option>
+          <option>DALL·E 3 (OpenAI)</option>
+          <option>Stable Diffusion</option>
+          <option>Adobe Firefly</option>
+          <option>Google Gemini (Imagen 2)</option>
+          <option>ChatGPT (GPT-4 with DALL·E)</option>
+          <option>Microsoft Copilot (Designer)</option>
+          <option>Canva AI Image Generator</option>
+          <option>Picsart AI Image Generator</option>
+          <option>Adobe Express AI</option>
+          <option>Clipdrop by Stability AI</option>
+          <option>Playground AI</option>
+          <option>DreamStudio</option>
+          <option>Wombo Dream</option>
+          <option>NightCafe Studio</option>
+          <option>Lexica Art</option>
+          <option>Ideogram</option>
+          <option>Leonardo AI</option>
+          <option>Dezgo</option>
+          <option>Perchance AI Generator</option>
+          <option>Craiyon</option>
+          <option>Fotor AI</option>
+          <option>DeepAI</option>
+          <option>Artbreeder</option>
+          <option>Runway ML (Image)</option>
+          <option>GetIMG.ai</option>
+          <option>Pixray</option>
+          <option>Neural.love</option>
+          <option>SeaArt.ai</option>
+          <option>Tensor.Art</option>
+        </optgroup>
+        <optgroup label="━━━ Video Generation Tools ━━━">
+          <option>Runway ML (Gen-3 Alpha)</option>
+          <option>OpenAI Sora</option>
+          <option>Google Veo (DeepMind)</option>
+          <option>Kling AI (Kuaishou)</option>
+          <option>Pika Labs 2.0</option>
+          <option>Luma Dream Machine</option>
+          <option>Haiper AI</option>
+          <option>CapCut Text-to-Video</option>
+          <option>Invideo AI</option>
+          <option>Synthesia</option>
+          <option>VEED.io AI Video</option>
+          <option>Pictory AI</option>
+          <option>Fliki</option>
+          <option>DeepBrain AI</option>
+          <option>Elai.io</option>
+          <option>Colossyan Creator</option>
+          <option>Heygen</option>
+          <option>Wonder Studio</option>
+          <option>Mootion</option>
+          <option>Vidnoz AI</option>
+        </optgroup>
+        <optgroup label="━━━ Hybrid (Image + Video) ━━━">
+          <option>Google Gemini (Ultra)</option>
+          <option>ChatGPT Plus (GPT-4 Turbo)</option>
+          <option>Microsoft Copilot (Pro)</option>
+          <option>Leonardo AI (Motion)</option>
+          <option>Clipdrop + Runway Ecosystem</option>
+          <option>Canva Magic Media</option>
+        </optgroup>
+        <optgroup label="━━━ Other / General ━━━">
+          <option>Other (Please specify in notes)</option>
+        </optgroup>
+      </select>
+    </div>
+    
+    <div class="form-group"><label class="form-label">Upload Result Image</label>
+      <div class="upload-area"><input type="file" accept="image/*" id="file-input"/>
+        <div class="upload-icon">⊕</div>
+        <div class="upload-text"><strong>Click to upload</strong> or drag &amp; drop<br>PNG, JPG, WEBP</div>
+        <img id="preview-img" src="" alt="preview"/>
+      </div>
+    </div>
+    <div class="form-group full"><label class="form-label">Tip or Notes (optional)</label><input class="form-input" id="inp-tip" type="text" placeholder="Add --ar 16:9 for widescreen output"/></div>
+  </div>
+  <div class="form-submit">
+    <button class="btn-primary" onclick="submitPrompt()">Submit Prompt</button>
+    <span class="success-msg" id="success-msg">✓ Prompt added to gallery</span>
+  </div>
+</section>
+<!-- ══ HOW-TO ══ -->
+<section id="how-to">
+  <div class="section-header">
+    <div><div class="section-tag">— Technique Guide</div><h2 class="section-title">How to <em>Prompt</em><br>AI Images</h2></div>
+    <div class="section-count">03</div>
+  </div>
+  <div class="steps-layout">
+    <div class="steps-list" id="steps-list"></div>
+    <div class="step-detail-panel" id="step-panel"></div>
+  </div>
+</section>
+
+<!-- ══ VIDEO AI ══ -->
+<section id="video-prompts">
+  <div class="section-header">
+    <div><div class="section-tag">— Video Generation</div><h2 class="section-title">Prompting <em>AI Video</em></h2></div>
+    <div class="section-count">04</div>
+  </div>
+  <div class="video-layout">
+    <div class="video-intro">
+      <p>Video prompting follows the same logical structure as image prompting, but adds temporal language — motion, camera movement, transitions, and duration — to bring your scenes to life.</p>
+      <p>Unlike images, video prompts need to describe <em>change over time</em>: what moves, how it moves, and what the camera does throughout the clip.</p>
+      <div class="video-steps">
+        <div class="video-step"><div class="vs-icon">①</div><div><div class="vs-text-title">Describe the Scene</div><div class="vs-text-desc">Start with your subject and setting exactly as you would for an image — the what, where, and when.</div></div></div>
+        <div class="video-step"><div class="vs-icon">②</div><div><div class="vs-text-title">Add Motion Language</div><div class="vs-text-desc">Use verbs: "slowly drifts", "camera pulls back", "petals fall", "light shifts from dawn to dusk".</div></div></div>
+        <div class="video-step"><div class="vs-icon">③</div><div><div class="vs-text-title">Specify Camera Movement</div><div class="vs-text-desc">Pan left, dolly zoom, aerial descent, handheld shake, crane shot, orbit — each changes mood entirely.</div></div></div>
+        <div class="video-step"><div class="vs-icon">④</div><div><div class="vs-text-title">Define Duration &amp; Pacing</div><div class="vs-text-desc">Slow motion, time-lapse, 4-second clip, seamless loop — give the tool temporal direction.</div></div></div>
+        <div class="video-step"><div class="vs-icon">⑤</div><div><div class="vs-text-title">Set Style &amp; Atmosphere</div><div class="vs-text-desc">Cinematic, 4K, film grain, moody color grading, no dialogue — stylistic cues work in video too.</div></div></div>
+      </div>
+      <div class="code-block" style="margin-top:2rem;">A lone wolf walks slowly through a snow-covered forest,
+breath visible in the cold air. Camera follows from behind,
+gradually revealing a frozen lake ahead. Golden hour light
+filters through tall pine trees. Cinematic 4K, 6-second
+clip, film grain, no music.</div>
+    </div>
+    <div>
+      <table class="comparison-table">
+        <thead><tr><th>Element</th><th>Image Prompt</th><th>Video Prompt</th></tr></thead>
+        <tbody>
+          <tr><td class="td-label">Subject</td><td>Same description</td><td>"a red fox trotting"</td></tr>
+          <tr><td class="td-label">Camera</td><td>"wide shot"</td><td>"slow pan right, wide shot"</td></tr>
+          <tr><td class="td-label">Lighting</td><td>"golden hour"</td><td>"light transitioning sunrise to noon"</td></tr>
+          <tr><td class="td-label">Time</td><td>N/A</td><td>"8 seconds, slow motion"</td></tr>
+          <tr><td class="td-label">Motion</td><td>N/A</td><td>"leaves falling, camera orbits"</td></tr>
+        </tbody>
+      </table>
+      <div style="border:1px solid var(--border);padding:1.8rem;background:var(--bg3);">
+        <div class="panel-tag">— Pro Video Tips</div>
+        <div class="anatomy-list">
+          <div class="anatomy-item"><div class="anatomy-dot"></div><div>Use "seamless loop" for backgrounds and ambient video</div></div>
+          <div class="anatomy-item"><div class="anatomy-dot"></div><div>Describe lighting changes: "transitioning from day to night"</div></div>
+          <div class="anatomy-item"><div class="anatomy-dot"></div><div>Name real cinematography terms: "rack focus", "crane shot", "whip pan"</div></div>
+          <div class="anatomy-item"><div class="anatomy-dot"></div><div>Keep first-generation clips short (4–8s) for best coherence</div></div>
+          <div class="anatomy-item"><div class="anatomy-dot"></div><div>Add "no text, no watermark" to avoid common artifacts</div></div>
+          <div class="anatomy-item"><div class="anatomy-dot"></div><div>Reference real directors: "in the style of Roger Deakins' cinematography"</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TOOLS ══ -->
+<section id="tools">
+  <div class="section-header">
+    <div><div class="section-tag">— AI Ecosystem</div><h2 class="section-title">Top AI Tools for<br><em>Images &amp; Video</em></h2></div>
+    <div class="section-count">05</div>
+  </div>
+  <div class="tools-grid" id="tools-grid"></div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-logo">Prompt<span>Craft</span></div>
+  <div class="footer-note">A community-driven library of AI visual prompts · 2025</div>
+  <div class="footer-note" style="font-size:.65rem;opacity:.4;">Use the Admin button in the top nav to manage prompts</div>
+</footer>
+
+<!-- ════════════════ MODALS ════════════════ -->
+
+<!-- Prompt Detail -->
+<div class="modal-overlay" id="detail-modal" onclick="closeOnBg(event,'detail-modal')">
+  <div class="modal-box"><button class="modal-close" onclick="closeModal('detail-modal')">✕</button><div id="detail-content"></div></div>
+</div>
+
+<!-- Confirm Delete -->
+<div class="modal-overlay" id="confirm-modal" onclick="closeOnBg(event,'confirm-modal')">
+  <div class="modal-box confirm-box">
+    <div class="confirm-icon">⚠</div>
+    <div class="confirm-title">Delete Prompt?</div>
+    <div class="confirm-desc">This action cannot be undone. The prompt and its reference image will be permanently removed from the gallery.</div>
+    <div class="confirm-actions">
+      <button class="confirm-yes" onclick="confirmDelete()">Yes, Delete</button>
+      <button class="confirm-no" onclick="closeModal('confirm-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Prompt Modal -->
+<div class="modal-overlay" id="edit-modal" onclick="closeOnBg(event,'edit-modal')">
+  <div class="modal-box edit-modal-box">
+    <button class="modal-close" onclick="closeModal('edit-modal')">✕</button>
+    <div class="panel-tag">— Admin · Edit Prompt</div>
+    <div class="modal-title" style="margin-bottom:1.4rem;">Edit Prompt</div>
+    <input type="hidden" id="edit-id"/>
+    <div class="edit-form-grid">
+      <div class="edit-fg"><div class="edit-lbl">Author</div><input class="edit-inp" id="edit-author" placeholder="Author name"/></div>
+      <div class="edit-fg"><div class="edit-lbl">Category</div>
+        <select class="edit-sel" id="edit-cat">
+          <option value="cinematic">Cinematic</option>
+          <option value="portrait">Portrait</option>
+          <option value="landscape">Landscape</option>
+          <option value="abstract">Abstract</option>
+          <option value="architecture">Architecture</option>
+          <option value="fantasy">Fantasy</option>
+        </select>
+      </div>
+      <div class="edit-fg full"><div class="edit-lbl">Prompt Text</div><textarea class="edit-ta" id="edit-prompt"></textarea></div>
+      
+      <!-- CORRECTED AI TOOL DROPDOWN - SINGLE SELECT WITH CORRECT ID -->
+      <div class="edit-fg"><div class="edit-lbl">AI Tool</div>
+        <select class="edit-sel" id="edit-tool">
+          <optgroup label="━━━ Image Generation Tools ━━━">
+            <option>Midjourney</option>
+            <option>DALL·E 3 (OpenAI)</option>
+            <option>Stable Diffusion</option>
+            <option>Adobe Firefly</option>
+            <option>Google Gemini (Imagen 2)</option>
+            <option>ChatGPT (GPT-4 with DALL·E)</option>
+            <option>Microsoft Copilot (Designer)</option>
+            <option>Canva AI Image Generator</option>
+            <option>Picsart AI Image Generator</option>
+            <option>Adobe Express AI</option>
+            <option>Clipdrop by Stability AI</option>
+            <option>Playground AI</option>
+            <option>DreamStudio</option>
+            <option>Wombo Dream</option>
+            <option>NightCafe Studio</option>
+            <option>Lexica Art</option>
+            <option>Ideogram</option>
+            <option>Leonardo AI</option>
+            <option>Dezgo</option>
+            <option>Perchance AI Generator</option>
+            <option>Craiyon</option>
+            <option>Fotor AI</option>
+            <option>DeepAI</option>
+            <option>Artbreeder</option>
+            <option>Runway ML (Image)</option>
+            <option>GetIMG.ai</option>
+            <option>Pixray</option>
+            <option>Neural.love</option>
+            <option>SeaArt.ai</option>
+            <option>Tensor.Art</option>
+          </optgroup>
+          <optgroup label="━━━ Video Generation Tools ━━━">
+            <option>Runway ML (Gen-3 Alpha)</option>
+            <option>OpenAI Sora</option>
+            <option>Google Veo (DeepMind)</option>
+            <option>Kling AI (Kuaishou)</option>
+            <option>Pika Labs 2.0</option>
+            <option>Luma Dream Machine</option>
+            <option>Haiper AI</option>
+            <option>CapCut Text-to-Video</option>
+            <option>Invideo AI</option>
+            <option>Synthesia</option>
+            <option>VEED.io AI Video</option>
+            <option>Pictory AI</option>
+            <option>Fliki</option>
+            <option>DeepBrain AI</option>
+            <option>Elai.io</option>
+            <option>Colossyan Creator</option>
+            <option>Heygen</option>
+            <option>Wonder Studio</option>
+            <option>Mootion</option>
+            <option>Vidnoz AI</option>
+          </optgroup>
+          <optgroup label="━━━ Hybrid (Image + Video) ━━━">
+            <option>Google Gemini (Ultra)</option>
+            <option>ChatGPT Plus (GPT-4 Turbo)</option>
+            <option>Microsoft Copilot (Pro)</option>
+            <option>Leonardo AI (Motion)</option>
+            <option>Clipdrop + Runway Ecosystem</option>
+            <option>Canva Magic Media</option>
+          </optgroup>
+          <optgroup label="━━━ Other / General ━━━">
+            <option>Other (Please specify in notes)</option>
+          </optgroup>
+        </select>
+      </div>
+      
+      <div class="edit-fg"><div class="edit-lbl">Replace Image (optional)</div>
+        <div class="edit-upload"><input type="file" accept="image/*" id="edit-file"/>
+          <div style="font-size:1.1rem;margin-bottom:.3rem;">⊕</div>
+          <div style="font-size:.75rem;color:var(--muted);">Upload new image</div>
+          <img id="edit-preview" class="edit-preview" src="" alt=""/>
+        </div>
+      </div>
+      <div class="edit-fg full"><div class="edit-lbl">Tip / Notes</div><input class="edit-inp" id="edit-tip" placeholder="Optional usage tip…"/></div>
+    </div>
+    <div class="edit-actions">
+      <button class="edit-save-btn" onclick="saveEdit()">✓ Save Changes</button>
+      <button class="edit-cancel-btn" onclick="closeModal('edit-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ADMIN PANEL (slides in from right) ══ -->
+<div id="admin-panel">
+  <div class="ap-topbar">
+    <div style="display:flex;align-items:center;gap:.8rem;">
+      <div class="ap-brand">Prompt<span>Craft</span></div>
+      <span class="ap-admin-label">Admin Panel</span>
+    </div>
+    <div class="ap-topbar-right">
+      <button class="ap-panel-btn" onclick="switchTab('manage')" id="tab-btn-manage">Manage Prompts</button>
+      <button class="ap-panel-btn" onclick="switchTab('add')" id="tab-btn-add">Add Prompt</button>
+      <button class="ap-panel-btn" onclick="switchTab('tools')" id="tab-btn-tools">AI Tools</button>
+      <button class="ap-panel-btn danger" onclick="logoutAdmin()">⎋ Logout</button>
+      <button class="ap-panel-btn" onclick="closeAdminPanel()">✕ Close</button>
+    </div>
+  </div>
+  <div class="ap-inner">
+    <div class="ap-heading-area">
+      <div class="ap-heading-tag">⬡ Admin Control Panel</div>
+      <div class="ap-heading">Manage <em>PromptCraft</em></div>
+    </div>
+    <div class="ap-stats-bar" id="ap-stats-bar">
+      <div class="ap-stat"><div class="ap-stat-num" id="ap-total">0</div><div class="ap-stat-lbl">Total Prompts</div></div>
+      <div class="ap-stat"><div class="ap-stat-num" id="ap-cinematic">0</div><div class="ap-stat-lbl">Cinematic</div></div>
+      <div class="ap-stat"><div class="ap-stat-num" id="ap-portrait">0</div><div class="ap-stat-lbl">Portrait</div></div>
+      <div class="ap-stat"><div class="ap-stat-num" id="ap-landscape">0</div><div class="ap-stat-lbl">Landscape</div></div>
+      <div class="ap-stat"><div class="ap-stat-num" id="ap-abstract">0</div><div class="ap-stat-lbl">Abstract</div></div>
+      <div class="ap-stat"><div class="ap-stat-num" id="ap-fantasy">0</div><div class="ap-stat-lbl">Fantasy</div></div>
+    </div>
+    <div class="ap-tab-content active" id="tab-manage">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;">
+        <div style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">All Community &amp; Curated Prompts</div>
+        <div style="display:flex;gap:.5rem;">
+          <input class="ap-inp" id="ap-search" placeholder="Search prompts…" style="width:220px;padding:.5rem .8rem;font-size:.8rem;" oninput="filterManageTable(this.value)"/>
+        </div>
+      </div>
+      <div class="manage-table-wrap"><div id="manage-table-wrap"></div></div>
+    </div>
+    <div class="ap-tab-content" id="tab-add">
+      <div style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem;">Add a New Curated Prompt</div>
+      <div class="ap-form-grid">
+        <div class="ap-fg"><div class="ap-lbl">Author Name</div><input class="ap-inp" id="ap-name" placeholder="Studio or artist name"/></div>
+        <div class="ap-fg"><div class="ap-lbl">Category</div><select class="ap-sel" id="ap-cat"><option value="cinematic">Cinematic</option><option value="portrait">Portrait</option><option value="landscape">Landscape</option><option value="abstract">Abstract</option><option value="architecture">Architecture</option><option value="fantasy">Fantasy</option></select></div>
+        <div class="ap-fg full"><div class="ap-lbl">Prompt Text</div><textarea class="ap-ta" id="ap-prompt" placeholder="Write the full detailed prompt here…"></textarea></div>
+        <div class="ap-fg"><div class="ap-lbl">AI Tool</div><select class="ap-sel" id="ap-tool"><option>Midjourney</option><option>DALL·E 3</option><option>Stable Diffusion</option><option>Adobe Firefly</option><option>Ideogram</option><option>Leonardo AI</option><option>Other</option></select></div>
+        <div class="ap-fg"><div class="ap-lbl">Reference Image</div><div class="ap-upload"><input type="file" accept="image/*" id="ap-file"/><div class="upload-icon">⊕</div><div class="upload-text"><strong>Upload reference image</strong></div><img id="ap-preview" class="ap-preview" src="" alt=""/></div></div>
+        <div class="ap-fg full"><div class="ap-lbl">Tip / Notes</div><input class="ap-inp" id="ap-tip" placeholder="Optional tip for users…"/></div>
+      </div>
+      <button class="edit-save-btn" style="margin-top:1rem;" onclick="adminAddPrompt()">⊕ Publish to Gallery</button>
+      <div class="ap-success" id="ap-success">✓ Prompt published successfully</div>
+    </div>
+    <div class="ap-tab-content" id="tab-tools">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.8rem;">
+        <div style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">Manage AI Tools Directory</div>
+        <button class="edit-save-btn" style="padding:.55rem 1.4rem;font-size:.72rem;" onclick="openToolModal()">⊕ Add New Tool</button>
+      </div>
+      <div id="tools-admin-wrap"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Tool Add / Edit Modal -->
+<div class="modal-overlay" id="tool-modal" onclick="closeOnBg(event,'tool-modal')">
+  <div class="modal-box" style="max-width:620px;">
+    <button class="modal-close" onclick="closeModal('tool-modal')">✕</button>
+    <div class="panel-tag" id="tool-modal-tag">— Admin · Add AI Tool</div>
+    <div class="modal-title" style="margin-bottom:1.4rem;" id="tool-modal-title">Add AI Tool</div>
+    <input type="hidden" id="tool-edit-id"/>
+    <div class="edit-form-grid">
+      <div class="edit-fg"><div class="edit-lbl">Tool Name</div><input class="edit-inp" id="t-name" placeholder="e.g. Midjourney"/></div>
+      <div class="edit-fg"><div class="edit-lbl">Type / Category</div><select class="edit-sel" id="t-type"><option value="Image">Image</option><option value="Video">Video</option><option value="Image · Open Source">Image · Open Source</option><option value="Image + Video">Image + Video</option><option value="Other">Other</option></select></div>
+      <div class="edit-fg full"><div class="edit-lbl">Description</div><textarea class="edit-ta" id="t-desc" placeholder="Brief description of what this tool does…" style="min-height:75px;"></textarea></div>
+      <div class="edit-fg"><div class="edit-lbl">Website URL</div><input class="edit-inp" id="t-url" placeholder="https://example.com"/></div>
+      <div class="edit-fg"><div class="edit-lbl">Feature Tags (comma separated)</div><input class="edit-inp" id="t-tags" placeholder="Free, API, Commercial use"/></div>
+      <div class="edit-fg"><div class="edit-lbl">Icon / Emoji</div><input class="edit-inp" id="t-icon" placeholder="🎨" maxlength="4" style="font-size:1.4rem;text-align:center;"/></div>
+      <div class="edit-fg"><div class="edit-lbl">Tool Logo Image (optional)</div><div class="edit-upload" id="tool-upload-area"><input type="file" id="t-img-file" accept="image/*"/><div style="font-size:1.2rem;margin-bottom:.3rem;">⊕</div><div style="font-size:.75rem;color:var(--muted);">Upload logo / screenshot</div><img id="t-img-preview" class="edit-preview" src="" alt="" style="max-height:80px;"/></div></div>
+    </div>
+    <div class="edit-actions"><button class="edit-save-btn" onclick="saveTool()">✓ Save Tool</button><button class="edit-cancel-btn" onclick="closeModal('tool-modal')">Cancel</button></div>
+  </div>
+</div>
+
+<!-- Tool Delete Confirm -->
+<div class="modal-overlay" id="tool-confirm-modal" onclick="closeOnBg(event,'tool-confirm-modal')">
+  <div class="modal-box confirm-box"><div class="confirm-icon">⚠</div><div class="confirm-title">Remove Tool?</div><div class="confirm-desc" id="tool-confirm-desc">This tool will be permanently removed from the directory.</div><div class="confirm-actions"><button class="confirm-yes" onclick="confirmDeleteTool()">Yes, Remove</button><button class="confirm-no" onclick="closeModal('tool-confirm-modal')">Cancel</button></div></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ════════════════════ FULL-SCREEN ADMIN LOGIN PAGE ════════════════════ -->
+<div id="admin-login-page">
+  <div class="alp-left">
+    <div><div class="alp-brand">Prompt<span>Craft</span></div><div class="alp-tagline">Admin Control Centre</div></div>
+    <div class="alp-illustration"><span class="alp-big-icon">⬡</span><div class="alp-left-title">Manage your<br><em>Prompt</em> Library</div><div class="alp-left-desc">The admin dashboard gives you full control to curate, edit, and remove prompts — ensuring the gallery stays accurate and high quality for the community.</div></div>
+    <div><div class="alp-features"><div class="alp-feature"><div class="alp-feat-dot"></div><span>Edit any prompt — fix errors, improve descriptions, update tool tags</span></div><div class="alp-feature"><div class="alp-feat-dot"></div><span>Delete inaccurate or low-quality community submissions</span></div><div class="alp-feature"><div class="alp-feat-dot"></div><span>Add new curated prompts with reference images directly</span></div><div class="alp-feature"><div class="alp-feat-dot"></div><span>Full table view of every prompt in the gallery</span></div></div><div class="alp-footer-note" style="margin-top:2rem;">Restricted access · PromptCraft 2025</div></div>
+  </div>
+  <div class="alp-right">
+    <button class="alp-back-btn" onclick="hideAdminLoginPage()">✕ Back to Site</button>
+    <div class="alp-form-header"><div class="alp-form-eyebrow">Secure Login</div><div class="alp-form-title">Admin<br>Authentication</div><div class="alp-form-sub">Enter your administrator credentials to access the control panel.</div></div>
+    <div class="alp-field"><div class="alp-field-label">Email Address</div><input class="alp-field-input" id="alp-email" type="email" placeholder="admin@example.com" autocomplete="off"/></div>
+    <div class="alp-field"><div class="alp-field-label">Password</div><input class="alp-field-input" id="alp-pass" type="password" placeholder="Enter your password" autocomplete="off"/></div>
+    <div class="alp-error" id="alp-error"><span>⊗</span><span>Invalid credentials. Access denied.</span></div>
+    <button class="alp-submit-btn" id="alp-btn" onclick="attemptAdminLogin()">Authenticate &amp; Enter</button>
+  </div>
+</div>
+
+<script>
+/* ── CONSTANTS ── */
+const ADMIN_EMAIL = "k94586034@gmail.com";
+const ADMIN_PASS  = "Kotipalli@144";
+const CAT_EMOJI = {cinematic:"🎞",portrait:"🧑",landscape:"🌿",abstract:"◈",architecture:"🏛",fantasy:"🌌"};
+const CAT_BG = { cinematic:"linear-gradient(135deg,#0a050a,#150a15)", portrait:"linear-gradient(135deg,#050a0f,#0a1520)", landscape:"linear-gradient(135deg,#050a05,#0a1510)", abstract:"linear-gradient(135deg,#050508,#0a0a18)", architecture:"linear-gradient(135deg,#080a08,#121508)", fantasy:"linear-gradient(135deg,#060608,#0c0c16)" };
+
+let isAdmin = false, activeFilter = "all", activeStep = 0, pendingDelId = null, editImgData = null, apImgData = null, pubImgData = null;
+
+/* ── FULL EXPANDED TOOLS ARRAY (image + video + hybrid) ── */
+const TOOLS = [
+  {name:"Midjourney",type:"Image",icon:"🎨",desc:"The gold standard for artistic image generation. Exceptional for stylized, painterly, and atmospheric visuals. Operated via Discord.",tags:["Artistic","Stylized","Subscription"],url:"https://midjourney.com"},
+  {name:"DALL·E 3",type:"Image",icon:"⬡",desc:"OpenAI's image model integrated into ChatGPT. Best for text rendering, complex scene composition, and nuanced instructions.",tags:["ChatGPT","Text in images","API"],url:"https://openai.com"},
+  {name:"Stable Diffusion",type:"Image · Open Source",icon:"⚙",desc:"Free, open-source, runs locally or in the cloud. Highly customizable via ControlNet and LoRA. Best for power users.",tags:["Free","Local","Customizable"],url:"https://stability.ai"},
+  {name:"Adobe Firefly",type:"Image",icon:"🔥",desc:"Commercially safe generation trained on licensed content. Deep integration with Photoshop and Illustrator.",tags:["Commercial use","Adobe","Safe IP"],url:"https://firefly.adobe.com"},
+  {name:"Ideogram",type:"Image",icon:"✦",desc:"Outstanding typography and text rendering in images. Great for posters, book covers, and branded visuals.",tags:["Text rendering","Posters","Free tier"],url:"https://ideogram.ai"},
+  {name:"Leonardo AI",type:"Image",icon:"🖌",desc:"Feature-rich platform with image training, canvas tools, motion video, and a strong community model library.",tags:["Game art","Motion","Model training"],url:"https://leonardo.ai"},
+  {name:"Google Gemini (Imagen 2)",type:"Image",icon:"🌌",desc:"Google's most advanced text-to-image model, integrated into Gemini AI. Exceptional photorealism, accurate text rendering, and strong composition.",tags:["Photorealistic","Text rendering","Google API"],url:"https://deepmind.google/technologies/imagen-2/"},
+  {name:"ChatGPT (GPT-4 with DALL·E)",type:"Image",icon:"💬",desc:"Full integration of DALL·E 3 inside ChatGPT interface. Generate, iterate, and refine images conversationally.",tags:["Conversational","Iterative","Subscription"],url:"https://chatgpt.com"},
+  {name:"Microsoft Copilot (Designer)",type:"Image",icon:"🌀",desc:"AI image creator powered by DALL·E, integrated into Microsoft Copilot and Designer app. Free tier available.",tags:["Free tier","Microsoft integration","Easy to use"],url:"https://copilot.microsoft.com"},
+  {name:"Canva AI Image Generator",type:"Image",icon:"🎨",desc:"Magic Media inside Canva — text-to-image and text-to-video.",tags:["Design integration","Easy","Commercial"],url:"https://canva.com"},
+  {name:"Picsart AI Image Generator",type:"Image",icon:"✨",desc:"Fast, stylized image generation with thousands of presets.",tags:["Stylized","Fast","Editing suite"],url:"https://picsart.com"},
+  {name:"Adobe Express AI",type:"Image",icon:"🌟",desc:"Free Adobe Express image generator powered by Firefly.",tags:["Free","Commercial safe","Templates"],url:"https://adobe.com/express"},
+  {name:"Clipdrop by Stability AI",type:"Image",icon:"📸",desc:"Stable Diffusion-based image generation, relighting, upscaling.",tags:["API","Upscaling","Relighting"],url:"https://clipdrop.co"},
+  {name:"Playground AI",type:"Image",icon:"🎮",desc:"Free image generation with SDXL, Playground v2, and DALL·E.",tags:["Free tier","Inpainting","SDXL"],url:"https://playground.com"},
+  {name:"DreamStudio",type:"Image",icon:"🌈",desc:"Official interface for Stable Diffusion models.",tags:["Stable Diffusion","Fine control","API credits"],url:"https://dreamstudio.ai"},
+  {name:"Wombo Dream",type:"Image",icon:"🎭",desc:"Fast, artistic image generation with a focus on stylized outputs.",tags:["Artistic","Free","Mobile app"],url:"https://dream.wombo.art"},
+  {name:"NightCafe Studio",type:"Image",icon:"🌙",desc:"Community-driven AI art platform with multiple algorithms.",tags:["Community","Challenges","Multiple models"],url:"https://nightcafe.studio"},
+  {name:"Lexica Art",type:"Image",icon:"🔍",desc:"Stable Diffusion search engine + generator. Massive prompt library.",tags:["Prompt library","SDXL","Search"],url:"https://lexica.art"},
+  {name:"Runway ML (Gen-3 Alpha)",type:"Video",icon:"🎬",desc:"The leading AI video platform. Gen-3 Alpha produces cinematic quality clips with text-to-video, image-to-video, and motion brush.",tags:["Cinematic","Motion brush","Professional"],url:"https://runwayml.com"},
+  {name:"OpenAI Sora",type:"Video",icon:"🌀",desc:"OpenAI's revolutionary text-to-video model. Generates up to 60 seconds of photorealistic video.",tags:["Long clips","Physics","High quality"],url:"https://openai.com/sora"},
+  {name:"Google Veo (DeepMind)",type:"Video",icon:"🌿",desc:"Google's most advanced video generation model. Creates high-quality 1080p videos over a minute long.",tags:["Google","Cinematographic","Long form"],url:"https://deepmind.google/technologies/veo/"},
+  {name:"Kling AI",type:"Video",icon:"▶",desc:"High-quality video AI with excellent motion realism, lip sync, and subject consistency.",tags:["Motion realism","Lip sync","10s clips"],url:"https://klingai.com"},
+  {name:"Pika Labs 2.0",type:"Video",icon:"⚡",desc:"Fast, accessible video generation from text or image inputs. Known for creative effects and style transfers.",tags:["Fast","Accessible","Style transfer"],url:"https://pika.art"},
+  {name:"Luma Dream Machine",type:"Video",icon:"◉",desc:"Google-backed video AI with smooth, physically realistic motion.",tags:["Realistic","Smooth motion","Product video"],url:"https://lumalabs.ai/dream-machine"},
+  {name:"Haiper AI",type:"Video",icon:"◈",desc:"Emerging video AI excelling at smooth motion and controllable camera movements.",tags:["Camera control","Loop video","Free"],url:"https://haiper.ai"},
+  {name:"CapCut Text-to-Video",type:"Video",icon:"✂️",desc:"Popular video editor with built-in AI text-to-video generation.",tags:["Editing","Social media","Free tier"],url:"https://capcut.com"},
+  {name:"Invideo AI",type:"Video",icon:"🎥",desc:"Generate full-length videos from scripts or prompts. Includes voiceover and stock footage.",tags:["Script to video","Voiceover","Marketing"],url:"https://invideo.io"},
+  {name:"Synthesia",type:"Video",icon:"👤",desc:"AI avatar video generation with realistic lip-sync. Perfect for corporate training.",tags:["Avatars","Corporate","Multilingual"],url:"https://synthesia.io"},
+  {name:"VEED.io AI Video",type:"Video",icon:"🎞️",desc:"Online video editor with AI text-to-video, subtitles, and avatars.",tags:["Subtitles","Collaboration","Beginner"],url:"https://veed.io"},
+  {name:"Pictory AI",type:"Video",icon:"📹",desc:"Transform long-form content into short, branded videos.",tags:["Content repurposing","Captions","Marketing"],url:"https://pictory.ai"},
+  {name:"Fliki",type:"Video",icon:"🎙️",desc:"Turn text into videos with lifelike AI voices.",tags:["Text-to-speech","Social media","Free tier"],url:"https://fliki.ai"},
+  {name:"DeepBrain AI",type:"Video",icon:"🧠",desc:"Generate photorealistic AI avatars with text-to-video.",tags:["Avatars","Enterprise","Photorealistic"],url:"https://deepbrain.io"},
+  {name:"Elai.io",type:"Video",icon:"📝",desc:"Build custom AI video presentations with avatars.",tags:["Presentations","LMS integration","Avatars"],url:"https://elai.io"},
+  {name:"Colossyan Creator",type:"Video",icon:"🏢",desc:"AI video platform for workplace learning and training.",tags:["Training","Screen recording","Corporate"],url:"https://colossyan.com"},
+  {name:"Google Gemini (Ultra)",type:"Image + Video",icon:"✨",desc:"Multimodal AI with native image generation (Imagen 2) and upcoming video generation (Veo).",tags:["Multimodal","Conversational","Google"],url:"https://gemini.google.com"},
+  {name:"ChatGPT Plus (GPT-4 Turbo)",type:"Image + Video",icon:"💬",desc:"OpenAI's flagship multimodal model. Generates images via DALL·E 3 and analyzes uploaded images.",tags:["Multimodal","Conversational","API"],url:"https://chatgpt.com"},
+  {name:"Microsoft Copilot (Pro)",type:"Image + Video",icon:"🔷",desc:"Free AI assistant with DALL·E 3 for images and integrated video generation.",tags:["Free","Multimodal","Office integration"],url:"https://copilot.microsoft.com"},
+  {name:"Leonardo AI (Motion)",type:"Image + Video",icon:"🖼️",desc:"Starts as an image generator, now includes image-to-video motion. Great for consistent characters.",tags:["Character consistency","Motion","Game assets"],url:"https://leonardo.ai"},
+  {name:"Clipdrop + Runway",type:"Image + Video",icon:"⚡",desc:"Ecosystem: Clipdrop for image editing + Runway for video. Seamless integration.",tags:["Professional","Workflow","Editing"],url:"https://clipdrop.co"}
+];
+
+let PROMPTS = [
+  {id:1,category:"cinematic",prompt:"A lone astronaut standing on the surface of Mars at golden hour, volumetric dust storm in the distance, cinematic wide shot, Ridley Scott style, 8K, photorealistic, dramatic rim lighting",tool:"Midjourney",author:"Studio Anon",emoji:"🔴",bg:"linear-gradient(135deg,#1a0a0a,#2d1010)",tip:"Add --ar 16:9 --v 6 for widescreen cinematic output",image:null},
+  {id:2,category:"portrait",prompt:"Hyper-realistic portrait of an elderly Japanese fisherman, weathered face, deeply expressive eyes, rain-soaked, shallow depth of field, f/1.4, Hasselblad medium format, chiaroscuro lighting",tool:"DALL·E 3",author:"PhotoKraft",emoji:"👤",bg:"linear-gradient(135deg,#0a1020,#102030)",tip:"Request 'studio lighting' variants by adding Rembrandt or butterfly lighting keywords",image:null},
+  {id:3,category:"landscape",prompt:"Aerial view of Norwegian fjords at blue hour, mirror-calm water reflecting snow-capped peaks, single wooden boat, ultra-wide angle, dreamy atmospheric haze, National Geographic quality",tool:"Stable Diffusion",author:"NatureGen",emoji:"🏔",bg:"linear-gradient(135deg,#070f1a,#0d1a2a)",tip:"Use --chaos 10-20 for natural organic variation in landscape prompts",image:null},
+  {id:4,category:"abstract",prompt:"Liquid metal mercury droplets colliding in zero gravity, ultra slow motion, macro photography, prismatic light refraction, black seamless backdrop, 200mm macro lens, 8K",tool:"Midjourney",author:"Liquid.Art",emoji:"💧",bg:"linear-gradient(135deg,#050510,#0a0a20)",tip:"Add 'iridescent', 'opalescent' for richer metallic color effects",image:null},
+  {id:5,category:"architecture",prompt:"Abandoned brutalist library overgrown with tropical vines and moss, shafts of golden sunlight through broken skylights, HDR, photorealistic architectural decay, Canon R5 45mm",tool:"Adobe Firefly",author:"ArchDecay",emoji:"🏛",bg:"linear-gradient(135deg,#0a0d0a,#141a10)",tip:"Include 'architectural photography' to get clean geometric compositions",image:null},
+  {id:6,category:"fantasy",prompt:"Ancient floating island city above the clouds, waterfalls cascading into mist, bioluminescent plants glowing at dusk, Studio Ghibli meets Moebius graphic novel style, ultra-detailed",tool:"Leonardo AI",author:"FantasyForge",emoji:"🌌",bg:"linear-gradient(135deg,#08080f,#10101a)",tip:"Combine two artist styles with 'meets' — keeps outputs coherent but unique",image:null},
+  {id:7,category:"portrait",prompt:"Victorian-era scientist woman in a gas-lit laboratory, surrounded by glowing alchemical apparatus, sepia-toned, pre-Raphaelite painting style, intricate detail, moody candlelight",tool:"Midjourney",author:"EraStudios",emoji:"🕯",bg:"linear-gradient(135deg,#12080a,#1a1005)",tip:"Use 'art style: Pre-Raphaelite' to get rich colors and fine brushwork",image:null},
+  {id:8,category:"cinematic",prompt:"Empty rain-soaked Tokyo street at 3AM, neon reflections on wet asphalt, steam rising from a manhole, lone figure with red umbrella, Blade Runner aesthetic, anamorphic lens flares, 2.39:1",tool:"Ideogram",author:"NeonScapes",emoji:"🌃",bg:"linear-gradient(135deg,#05050a,#0a0514)",tip:"'anamorphic lens' and '2.39:1 aspect' give authentic cinematic widescreen feel",image:null},
+  {id:9,category:"landscape",prompt:"Sahara desert dunes at dawn, perfect crescent shapes carved by wind, tiny Berber tent in foreground, milky way visible in transition sky, Ansel Adams dramatic tonal range, 4x5 large format",tool:"Stable Diffusion",author:"DesertLight",emoji:"🏜",bg:"linear-gradient(135deg,#12100a,#1a1508)",tip:"Add 'color grading: teal and orange' for a classic cinematic desert look",image:null}
+];
+
+const STEPS = [
+  {title:"Start with a clear Subject",desc:"Name exactly what you want — person, object, creature, or scene. The more specific, the better.",detail:"Your subject is the anchor. Instead of 'a woman', say 'a 30-year-old Japanese ceramicist with clay-stained hands'.",example:"✗ 'a person in nature'\n✓ 'a young Tibetan monk meditating on a mossy rock beside a mountain stream'"},
+  {title:"Set the Scene & Environment",desc:"Where does it take place? What's the setting, time of day, weather, season?",detail:"Environment shapes mood. Describe location, time, weather, and atmosphere. Use sensory language.",example:"✗ 'outdoors'\n✓ 'a fog-covered Scottish moor at twilight, heather in bloom, distant castle ruins'"},
+  {title:"Define Lighting",desc:"Lighting is the soul of visual art. Specify quality, direction, and color of light.",detail:"Lighting transforms everything. Terms: golden hour, Rembrandt lighting, rim lighting, volumetric rays, chiaroscuro.",example:"✗ 'nice lighting'\n✓ 'dramatic Rembrandt lighting from a single high window, deep shadows, warm amber tones'"},
+  {title:"Choose a Camera & Lens",desc:"Real camera specs tell AI exactly how to frame and compose the shot.",detail:"Specify camera body, focal length, and aperture. Wide angles (16-24mm) create drama; telephoto (85-200mm) compress.",example:"Hasselblad 500CM, 80mm, f/2.8 → medium format portrait feel"},
+  {title:"Name an Art Style or Artist",desc:"Reference known styles, movements, or artists to guide the aesthetic direction.",detail:"Combine styles: 'Studio Ghibli meets Caravaggio' or reference movements: 'Art Nouveau botanical illustration'.",example:"Photography: 'in the style of Annie Leibovitz'\nPainting: 'Baroque chiaroscuro, Caravaggio-inspired'"},
+  {title:"Add Quality Modifiers",desc:"Technical quality words push the model toward higher fidelity output.",detail:"Append quality words: 8K, photorealistic, award-winning photography, masterpiece, ultra-detailed, HDR.",example:"8K, photorealistic, sharp focus, professional color grading"}
+];
+
+/* ── core functions (render, admin, modals, etc.) preserved with new tools integration ── */
+function goTo(id){ document.getElementById(id)?.scrollIntoView({behavior:'smooth'}); }
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function closeOnBg(e,id){ if(e.target===document.getElementById(id)) closeModal(id); }
+document.addEventListener('keydown',e=>{if(e.key==='Escape')['detail-modal','confirm-modal','edit-modal','tool-modal','tool-confirm-modal'].forEach(closeModal);});
+function toast(msg){ let t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2800); }
+
+function renderGrid(cat=activeFilter){
+  const grid=document.getElementById('prompt-grid');
+  const list=cat==='all'?PROMPTS:PROMPTS.filter(p=>p.category===cat);
+  grid.innerHTML=list.map((p,i)=>`<div class="prompt-card" onclick="openDetailModal(${p.id})" style="animation-delay:${i*0.06}s"><div class="card-img-placeholder" style="background:${p.bg};">${p.image?`<img src="${p.image}" alt="ref"/>`:`<span>${p.emoji}</span>`}</div><div class="card-body"><div class="card-category">${p.category}</div><div class="card-prompt-text">"${p.prompt.slice(0,90)}${p.prompt.length>90?'…':''}"</div><div class="card-meta"><span class="card-tool-tag">${p.tool}</span><button class="copy-btn" onclick="event.stopPropagation();copyById(${p.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copy</button></div></div><div class="admin-card-bar ${isAdmin?'visible':''}"><button class="admin-edit-btn" onclick="event.stopPropagation();openEditModal(${p.id})">✎ Edit</button><button class="admin-delete-btn" onclick="event.stopPropagation();askDelete(${p.id})">✕ Delete</button></div></div>`).join('');
+  document.getElementById('stat-count').textContent=PROMPTS.length;
+}
+function copyById(id){ let p=PROMPTS.find(x=>x.id===id); if(p) navigator.clipboard.writeText(p.prompt).then(()=>toast('✓ Copied')); }
+function openDetailModal(id){ let p=PROMPTS.find(x=>x.id===id); if(p){ document.getElementById('detail-content').innerHTML=`<div class="panel-tag">— ${p.category} · ${p.tool}</div><div class="modal-title">${p.emoji} Prompt Detail</div>${p.image?`<img src="${p.image}" style="width:100%;max-height:220px;object-fit:cover;margin-bottom:1rem;border:1px solid var(--border);"/>`:''}<div class="modal-prompt-quote">${p.prompt}</div>${p.tip?`<div style="font-size:.82rem;color:var(--gold);margin-bottom:1rem;">💡 ${p.tip}</div>`:''}<div style="font-size:.75rem;margin-bottom:1rem;">Submitted by ${p.author}</div><button class="btn-primary" onclick="copyById(${p.id})">Copy Full Prompt</button>`; openModal('detail-modal');}}
+document.getElementById('filter-bar')?.addEventListener('click',e=>{let btn=e.target.closest('.filter-btn'); if(btn){ document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); activeFilter=btn.dataset.cat; renderGrid(); }});
+function submitPrompt(){ let prompt=document.getElementById('inp-prompt').value.trim(); if(!prompt){ toast('✕ Enter prompt'); return; } PROMPTS.unshift({id:Date.now(),category:document.getElementById('inp-cat').value,prompt:prompt,tool:document.getElementById('inp-tool').value,author:document.getElementById('inp-name').value.trim()||'Anonymous',emoji:CAT_EMOJI[document.getElementById('inp-cat').value]||'✦',bg:CAT_BG[document.getElementById('inp-cat').value]||'linear-gradient(135deg,#080808,#101010)',tip:document.getElementById('inp-tip').value.trim(),image:pubImgData}); renderGrid(); ['inp-prompt','inp-name','inp-tip'].forEach(id=>document.getElementById(id).value=''); document.getElementById('preview-img').style.display='none'; pubImgData=null; let msg=document.getElementById('success-msg'); msg.style.display='inline'; setTimeout(()=>msg.style.display='none',3000); goTo('gallery');}
+function renderSteps(){ document.getElementById('steps-list').innerHTML=STEPS.map((s,i)=>`<div class="step-item ${i===activeStep?'active':''}" onclick="selectStep(${i})"><div class="step-num">0${i+1}</div><div><div class="step-content-title">${s.title}</div><div class="step-content-desc">${s.desc}</div></div></div>`).join(''); let s=STEPS[activeStep]; document.getElementById('step-panel').innerHTML=`<div class="panel-tag">— Step ${activeStep+1} of ${STEPS.length}</div><div class="panel-title">${s.title}</div><div class="panel-body">${s.detail}</div><div class="code-block">${s.example}</div>`; }
+function selectStep(i){ activeStep=i; renderSteps(); }
+function renderTools(){ document.getElementById('tools-grid').innerHTML=TOOLS.map(t=>`<div class="tool-card"><div class="tool-icon">${t.icon}</div><div class="tool-name">${t.name}</div><div class="tool-type">${t.type}</div><div class="tool-desc">${t.desc}</div><div class="tool-tags">${(t.tags||[]).map(g=>`<span class="tool-tag">${g}</span>`).join('')}</div><a class="tool-link" href="${t.url}" target="_blank">Visit →</a></div>`).join(''); document.getElementById('toolsCountStat') && (document.getElementById('toolsCountStat').textContent=TOOLS.length); }
+function renderToolsAdmin(){ let wrap=document.getElementById('tools-admin-wrap'); if(!wrap)return; wrap.innerHTML=`<div class="tools-admin-grid">${TOOLS.map((t,i)=>`<div class="tool-admin-card"><div class="tac-top"><div class="tac-icon">${t.icon}</div><div><div class="tac-name">${t.name}</div><div class="tac-type">${t.type}</div></div></div><div class="tac-desc">${t.desc}</div><div class="tac-tags">${(t.tags||[]).map(g=>`<span class="tac-tag">${g}</span>`).join('')}</div><div class="tac-actions"><button class="tac-edit-btn" onclick="openToolModal(${i})">✎ Edit</button><button class="tac-del-btn" onclick="askDeleteTool(${i})">✕ Remove</button></div></div>`).join('')}</div>`; }
+let toolEditIndex=null,toolImgData=null,pendingToolIdx=null;
+document.getElementById('t-img-file')?.addEventListener('change',e=>{let f=e.target.files[0]; if(f){ let r=new FileReader(); r.onload=ev=>{ toolImgData=ev.target.result; let img=document.getElementById('t-img-preview'); img.src=ev.target.result; img.style.display='block'; }; r.readAsDataURL(f); }});
+function openToolModal(idx){ toolEditIndex=idx!==undefined?idx:null; toolImgData=null; let isEdit=toolEditIndex!==null; document.getElementById('tool-modal-tag').textContent=isEdit?'— Admin · Edit AI Tool':'— Admin · Add AI Tool'; document.getElementById('tool-modal-title').textContent=isEdit?'Edit AI Tool':'Add AI Tool'; document.getElementById('tool-edit-id').value=isEdit?String(toolEditIndex):''; let prev=document.getElementById('t-img-preview'); prev.src=''; prev.style.display='none'; document.getElementById('t-img-file').value=''; if(isEdit){ let t=TOOLS[toolEditIndex]; document.getElementById('t-name').value=t.name||''; document.getElementById('t-desc').value=t.desc||''; document.getElementById('t-url').value=t.url||''; document.getElementById('t-icon').value=t.icon||''; document.getElementById('t-tags').value=(t.tags||[]).join(', '); let typeSel=document.getElementById('t-type'); for(let o of typeSel.options) o.selected=(o.value===t.type); if(t.image){ toolImgData=t.image; prev.src=t.image; prev.style.display='block'; } }else{ document.getElementById('t-name').value=''; document.getElementById('t-desc').value=''; document.getElementById('t-url').value='https://'; document.getElementById('t-icon').value='🔧'; document.getElementById('t-tags').value=''; document.getElementById('t-type').selectedIndex=0; } openModal('tool-modal'); }
+function saveTool(){ let name=document.getElementById('t-name').value.trim(); let desc=document.getElementById('t-desc').value.trim(); let url=document.getElementById('t-url').value.trim(); let icon=document.getElementById('t-icon').value.trim()||'🔧'; let type=document.getElementById('t-type').value; let tags=document.getElementById('t-tags').value.split(',').map(s=>s.trim()).filter(Boolean); if(!name||!desc){ toast('✕ Name and description required'); return; } let toolObj={name,desc,url,icon,type,tags,image:toolImgData||null}; if(toolEditIndex!==null){ if(!toolImgData&&TOOLS[toolEditIndex].image) toolObj.image=TOOLS[toolEditIndex].image; TOOLS[toolEditIndex]=toolObj; toast('✓ Tool updated'); }else{ TOOLS.push(toolObj); toast('✓ Tool added'); } closeModal('tool-modal'); renderTools(); renderToolsAdmin(); }
+function askDeleteTool(idx){ pendingToolIdx=idx; let t=TOOLS[idx]; document.getElementById('tool-confirm-desc').textContent=`"${t.name}" will be permanently removed.`; openModal('tool-confirm-modal'); }
+function confirmDeleteTool(){ if(pendingToolIdx!==null){ TOOLS.splice(pendingToolIdx,1); pendingToolIdx=null; closeModal('tool-confirm-modal'); renderTools(); renderToolsAdmin(); toast('✓ Tool removed'); } }
+function showAdminLoginPage(){ if(isAdmin){ openAdminPanel(); return; } document.getElementById('alp-email').value=''; document.getElementById('alp-pass').value=''; document.getElementById('alp-error').classList.remove('show'); document.getElementById('admin-login-page').classList.add('show'); }
+function hideAdminLoginPage(){ document.getElementById('admin-login-page').classList.remove('show'); }
+function attemptAdminLogin(){ let email=document.getElementById('alp-email').value.trim(); let pass=document.getElementById('alp-pass').value; if(email===ADMIN_EMAIL && pass===ADMIN_PASS){ isAdmin=true; hideAdminLoginPage(); document.getElementById('admin-badge').style.display='inline'; let navBtn=document.getElementById('nav-admin-btn'); navBtn.innerHTML=`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Dashboard`; navBtn.classList.add('logged-in'); renderGrid(); toast('✓ Admin access granted'); setTimeout(openAdminPanel,300); }else{ document.getElementById('alp-error').classList.add('show'); document.getElementById('alp-pass').value=''; } }
+function logoutAdmin(){ isAdmin=false; document.getElementById('admin-badge').style.display='none'; let navBtn=document.getElementById('nav-admin-btn'); navBtn.innerHTML=`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Admin`; navBtn.classList.remove('logged-in'); closeAdminPanel(); renderGrid(); toast('Logged out'); }
+function openAdminPanel(){ document.getElementById('admin-panel').classList.add('open'); renderManageTable(); updateApStats(); switchTab('manage'); }
+function closeAdminPanel(){ document.getElementById('admin-panel').classList.remove('open'); }
+function updateApStats(){ let cats=['cinematic','portrait','landscape','abstract','fantasy']; document.getElementById('ap-total').textContent=PROMPTS.length; cats.forEach(c=>{ let el=document.getElementById('ap-'+c); if(el) el.textContent=PROMPTS.filter(p=>p.category===c).length; }); }
+function switchTab(tab){ ['manage','add','tools'].forEach(t=>{ let sec=document.getElementById('tab-'+t); if(sec) sec.classList.toggle('active',t===tab); let btn=document.getElementById('tab-btn-'+t); if(btn) btn.style.color=(t===tab)?'var(--gold)':''; }); if(tab==='manage') renderManageTable(); if(tab==='tools') renderToolsAdmin(); }
+function filterManageTable(query){ renderManageTable(query); }
+function renderManageTable(search){ let wrap=document.getElementById('manage-table-wrap'); let list=PROMPTS; if(search&&search.trim()){ let q=search.toLowerCase(); list=PROMPTS.filter(p=>p.prompt.toLowerCase().includes(q)||p.author.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)||p.tool.toLowerCase().includes(q)); } if(!list.length){ wrap.innerHTML='<div class="empty-state">No prompts found.</div>'; return; } wrap.innerHTML=`<table class="manage-table"><thead><tr><th>#</th><th>Image</th><th>Prompt</th><th>Tool</th><th>Author</th><th>Category</th><th>Actions</th></tr></thead><tbody>${list.map((p,i)=>`<tr><td>${i+1}</td><td>${p.image?`<img class="tbl-ref-img" src="${p.image}" alt="ref"/>`:`<div class="tbl-ref-placeholder">${p.emoji}</div>`}</td><td class="td-prompt-cell"><div class="td-prompt-preview" title="${p.prompt}">"${p.prompt.substring(0,80)}…"</div></td><td>${p.tool}</td><td>${p.author}</td><td><span class="td-cat-badge">${p.category}</span></td><td><div class="tbl-actions"><button class="tbl-edit-btn" onclick="openEditModal(${p.id})">✎ Edit</button><button class="tbl-delete-btn" onclick="askDelete(${p.id})">✕ Delete</button></div></td></tr>`).join('')}</tbody></table>`; }
+document.getElementById('ap-file')?.addEventListener('change',e=>{let f=e.target.files[0]; if(f){ let r=new FileReader(); r.onload=ev=>{ apImgData=ev.target.result; let img=document.getElementById('ap-preview'); img.src=ev.target.result; img.style.display='block'; }; r.readAsDataURL(f); }});
+function adminAddPrompt(){ let prompt=document.getElementById('ap-prompt').value.trim(); let cat=document.getElementById('ap-cat').value; if(!prompt){ toast('✕ Prompt required'); return; } PROMPTS.unshift({id:Date.now(),category:cat,prompt:prompt,tool:document.getElementById('ap-tool').value,author:document.getElementById('ap-name').value.trim()||'Admin',emoji:CAT_EMOJI[cat]||'✦',bg:CAT_BG[cat]||'linear-gradient(135deg,#080808,#101010)',tip:document.getElementById('ap-tip').value.trim(),image:apImgData}); renderGrid(); ['ap-prompt','ap-name','ap-tip'].forEach(id=>document.getElementById(id).value=''); document.getElementById('ap-preview').style.display='none'; apImgData=null; document.getElementById('ap-success').style.display='block'; setTimeout(()=>document.getElementById('ap-success').style.display='none',2500); switchTab('manage'); toast('✓ Prompt published'); }
+function openEditModal(id){ let p=PROMPTS.find(x=>x.id===id); if(!p) return; document.getElementById('edit-id').value=String(p.id); document.getElementById('edit-author').value=p.author||''; document.getElementById('edit-prompt').value=p.prompt||''; document.getElementById('edit-tip').value=p.tip||''; let catSel=document.getElementById('edit-cat'),toolSel=document.getElementById('edit-tool'); for(let o of catSel.options) o.selected=(o.value===p.category); for(let o of toolSel.options) o.selected=(o.value===p.tool||o.text===p.tool); editImgData=p.image||null; let prev=document.getElementById('edit-preview'); if(p.image){ prev.src=p.image; prev.style.display='block'; }else{ prev.src=''; prev.style.display='none'; } document.getElementById('edit-file').value=''; openModal('edit-modal'); }
+document.getElementById('edit-file')?.addEventListener('change',e=>{let f=e.target.files[0]; if(f){ let r=new FileReader(); r.onload=ev=>{ editImgData=ev.target.result; let img=document.getElementById('edit-preview'); img.src=ev.target.result; img.style.display='block'; }; r.readAsDataURL(f); }});
+function saveEdit(){ let id=parseInt(document.getElementById('edit-id').value); let p=PROMPTS.find(x=>x.id===id); if(!p){ toast('✕ Not found'); return; } let newPrompt=document.getElementById('edit-prompt').value.trim(); if(!newPrompt){ toast('✕ Prompt cannot be empty'); return; } p.prompt=newPrompt; p.category=document.getElementById('edit-cat').value; p.tool=document.getElementById('edit-tool').value; p.author=document.getElementById('edit-author').value.trim()||p.author; p.tip=document.getElementById('edit-tip').value.trim(); p.emoji=CAT_EMOJI[p.category]||p.emoji; p.bg=CAT_BG[p.category]||p.bg; if(editImgData) p.image=editImgData; closeModal('edit-modal'); renderGrid(); renderManageTable(); updateApStats(); toast('✓ Prompt updated'); }
+function askDelete(id){ pendingDelId=id; let p=PROMPTS.find(x=>x.id===id); let desc=document.querySelector('#confirm-modal .confirm-desc'); if(desc&&p) desc.textContent=`"${p.prompt.slice(0,80)}…" — This cannot be undone.`; openModal('confirm-modal'); }
+function confirmDelete(){ if(!pendingDelId){ closeModal('confirm-modal'); return; } PROMPTS=PROMPTS.filter(p=>p.id!==pendingDelId); pendingDelId=null; let desc=document.querySelector('#confirm-modal .confirm-desc'); if(desc) desc.textContent='This action cannot be undone. The prompt and its reference image will be permanently removed from the gallery.'; closeModal('confirm-modal'); renderGrid(); renderManageTable(); updateApStats(); toast('✓ Prompt deleted'); }
+document.getElementById('file-input')?.addEventListener('change',e=>{let f=e.target.files[0]; if(f){ let r=new FileReader(); r.onload=ev=>{ pubImgData=ev.target.result; let img=document.getElementById('preview-img'); img.src=ev.target.result; img.style.display='block'; }; r.readAsDataURL(f); }});
+renderGrid(); renderSteps(); renderTools();
+</script>
+</body>
+</html>
